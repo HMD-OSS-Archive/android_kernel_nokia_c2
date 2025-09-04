@@ -1,0 +1,17 @@
+ifdef BUILD_FROM_KERNEL
+include sprd-board-config/pike2/k210/k210_base
+else
+include $(KERNEL_PATH)/sprd-board-config/pike2/k210/k210_base
+endif
+
+TARGET_KERNEL_ARCH=arm
+BOARD_WCN_CONFIG :=
+BOARD_EXT_PMIC_CONFIG :=
+BOARD_TEE_CONFIG := trusty
+
+#DEFCONFIG
+KERNEL_DEFCONFIG := sprd_pike2_defconfig
+
+#DTS
+TARGET_DTB := k210-native-fp
+TARGET_DTBO := k210-overlay

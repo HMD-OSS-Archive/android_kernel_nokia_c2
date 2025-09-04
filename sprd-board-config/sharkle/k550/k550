@@ -1,0 +1,15 @@
+ifdef BUILD_FROM_KERNEL
+include sprd-board-config/sharkle/k550/k550
+else
+include $(KERNEL_PATH)/sprd-board-config/sharkle/k550/k550_base
+endif
+
+BOARD_TEE_CONFIG := trusty
+
+#DEFCONFIG
+KERNEL_DEFCONFIG := k550_defconfig
+
+#DTS
+TARGET_DTB := k550
+TARGET_DTBO := k550-overlay
+

@@ -1,0 +1,39 @@
+menu "TCONFIG"
+
+# project name	  
+config T_PROJECT_K210
+    bool "Project K210"
+    default n
+    help
+	  control project k210
+
+config T_PROJECT_K550
+    bool "Project K550"
+    default n
+    help
+	  control project k550
+
+config NO_ALSPS_TP_PS
+    bool "Use TP as p-sensor"
+    default n
+    help
+	  Use TP as p-sensor  
+
+config T_PROJECT_NAME
+    string
+	default "k210" if T_PROJECT_K210
+    default ""
+
+# product info.
+config T_PRODUCT_INFO
+    bool "T_PRODUCT_INFO"
+    default n
+
+config BCAMERA_FCAMERA_RST_ALONE
+    bool "Use back front camera reset alone"
+    default n
+    help
+	  control camera reset
+
+endmenu
+

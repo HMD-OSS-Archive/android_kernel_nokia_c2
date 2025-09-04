@@ -1,0 +1,173 @@
+/*
+ * Spreadtrum sharkle sp9832e board DTS file
+ *
+ * Copyright (C) 2018, Spreadtrum Communications Inc.
+ *
+ * This file is licensed under a dual GPLv2 or X11 license.
+ */
+/dts-v1/;
+/plugin/;
+
+/ {
+	/*
+	* When create a new node, we should use the key word __overlay__,
+	* otherwise u-boot can not analyze it.
+	*/
+
+	fragment {
+		target-path = "/";
+		__overlay__ {
+			sprd_overlay {
+				compatible = "sprd,overlay";
+				string = "spreadtrum overlay test!";
+			};
+			
+			flash-gpios {
+				compatible = "sprd,flash-wd3124da";
+				flash-ic = <3124>;
+				flash-torch-en-gpios = <&ap_gpio 132 0>;
+				flash-en-gpios = <&ap_gpio 89 0>;
+			};
+
+			flash_lcd: flash-lcd {
+				compatible = "sprd,lcd-flash";
+				sprd,dispc = <&dispc0>;
+				sprd,backlight = <&pwm_backlight>;
+				status = "disable";
+			};
+
+			gpio_keys {
+				compatible = "gpio-keys";
+				input-name = "sprd-gpio-keys";
+				status = "ok";
+
+				key-volumndown {
+					label = "Volume Down Key";
+					linux,code = <114>;
+					gpios = <&pmic_eic 10 0>;
+					debounce-interval = <2>;
+					gpio-key,wakeup;
+					gpio-key,level-trigger;
+				};
+
+				key-volumeup {
+					label = "Volume Up Key";
+					linux,code = <115>;
+					gpios = <&ap_eic 11 1>;
+					debounce-interval = <2>;
+					gpio-key,wakeup;
+					gpio-key,level-trigger;
+				};
+
+				key-google {
+					label = "Google Key";
+					linux,code = <250>;
+					gpios = <&ap_eic 13 1>;
+					debounce-interval = <2>;
+					gpio-key,wakeup;
+					gpio-key,level-trigger;
+				};
+
+				key-power {
+					label = "Power Key";
+					linux,code = <116>;
+					gpios = <&pmic_eic 1 1>;
+					gpio-key,wakeup;
+					gpio-key,level-trigger;
+				};
+			};
+
+			pwm_backlight: sprd_backlight {
+				compatible = "pwm-backlight";
+				pwms = <&pwms 0 20000>;
+				pwm-names = "backlight";
+				brightness_max = <256>;
+				brightness-levels = <
+								2   2   2   2    
+					2   2   2   4   5   8  11  14  16  18   
+					20  21  23  24  26  28  30  32  34  36   
+					38  39  40  41  42  44  45  46  48  49 
+					51  52  53  54  54  55  56  57  57  58     
+					59  60  60  61  62  63  63  64  65  66   
+					66  67  68  69  69  70  71  71  72  73   
+					73  74  74  75  76  76  77  77  78  79    
+					79  80  80  81  81  82  82  83  83  84   
+					84  85  85  85  86  86  87  87  87  88   
+					88  89  89  89  90  90  91  91  91  92      
+					92  93  93  93  94  94  95  95  95  96
+					96  97  97  97  98  98  99  99  99  100      
+					100 101 101 101 102 102 103 103 103 104    
+					104 105 105 105 106 106 107 107 107 108       
+					108 109 109 109 110 110 111 111 112 112
+					113 113 114 114 115 115 115 116 116 117       
+					117 118 118 119 119 120 120 121 121 122
+					122 123 123 124 124 125 125 126 126 127       
+					127 128 128 129 129 130 130 131 131 132   
+					132 132 133 133 134 134 135 135 136 136    
+					137 137 138 138 139 139 140 140 141 141
+					141 142 142 143 143 145 145 146 146 147   
+					147 148 148 148 149 149 149 150 150 150
+					151 151 151 152 152 152 153 153 153 154   
+					154 154 155 158 163 168 172 174 176 178  
+ 					180 183
+					>;
+				default-brightness-level = <26>;
+			};
+		};
+	};
+};
+
+/*
+ * Sample code. Google strongly recommends you do not use fragment@x and
+ * syntax __overlay__, and instead use the reference syntax
+*/
+&memory {
+	compatible = "sprd,memory-dtbo";
+};
+
+&i2c2 {
+	status = "okay";
+	clock-frequency = <400000>;
+	accelerometer@18 {
+		compatible = "stk,stk8baxx";
+		reg = <0x18>;
+		gpios = <&ap_gpio 55 0>;
+		direction = <0>;
+	};
+
+	megnetometer@02c{
+		compatible = "qst,qmc6308";
+		reg = <0x2c>;
+	};
+
+	proximity-sensor@48 {
+		compatible = "stk,stk3x1x";
+		reg = <0x48>;
+	};
+};
+
+&i2c3 {
+	status = "okay";
+};
+
+&i2c4 {
+	fan54015_chg: charger@6a {
+		compatible = "fairchild,fan54015_chg";
+		reg = <0x6a>;
+		chg-fault-gpios = <&ap_gpio 8 0>;
+		vbus-det-gpios = <&pmic_eic 0 0>;
+        chg-en-gpio = <&ap_gpio 7 0>;
+	};
+
+	ocp_wpad@3e {
+		compatible = "ocp,ocp_wpad";
+		reg = <0x3e>;
+		ocp,p-gpio = <&ap_gpio 4 0>;
+		ocp,n-gpio = <&ap_gpio 5 0>;
+	};
+};
+
+&ddr_dfs {
+	sprd-scene = "lcdon", "lcdoff", "camlow", "camhigh";
+	sprd-freq = <256 256 384 667>;
+};
